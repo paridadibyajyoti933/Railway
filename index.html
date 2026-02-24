@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RailOps — Railway Operations Management</title>
+    <meta name="description"
+        content="Enterprise-grade Railway Operations Management System for real-time train tracking, scheduling and analytics." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <div class="logo-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="6" width="20" height="12" rx="3" stroke="currentColor" stroke-width="2" />
+                    <path d="M7 6V4a1 1 0 011-1h8a1 1 0 011 1v2" stroke="currentColor" stroke-width="2" />
+                    <circle cx="7" cy="18" r="2" fill="currentColor" />
+                    <circle cx="17" cy="18" r="2" fill="currentColor" />
+                    <path d="M2 12h20" stroke="currentColor" stroke-width="2" />
+                    <path d="M12 6v6" stroke="currentColor" stroke-width="2" />
+                </svg>
+            </div>
+            <div class="logo-text">
+                <span class="logo-brand">RailOps</span>
+                <span class="logo-sub">Management Suite</span>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-group">
+                <span class="nav-label">Overview</span>
+                <a href="#" class="nav-item active" data-page="dashboard" id="nav-dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="3" width="7" height="7" rx="1" fill="currentColor" opacity=".3" />
+                        <rect x="14" y="3" width="7" height="7" rx="1" fill="currentColor" />
+                        <rect x="3" y="14" width="7" height="7" rx="1" fill="currentColor" />
+                        <rect x="14" y="14" width="7" height="7" rx="1" fill="currentColor" opacity=".3" />
+                    </svg>
+                    <span>Dashboard</span>
+                    <span class="nav-badge">Live</span>
+                </a>
+                <a href="#" class="nav-item" data-page="timeline" id="nav-timeline">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 12h18M3 6h18M3 18h18" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                        <circle cx="8" cy="6" r="2" fill="currentColor" />
+                        <circle cx="16" cy="12" r="2" fill="currentColor" />
+                        <circle cx="11" cy="18" r="2" fill="currentColor" />
+                    </svg>
+                    <span>Train Timeline</span>
+                </a>
+            </div>
+            <div class="nav-group">
+                <span class="nav-label">Operations</span>
+                <a href="#" class="nav-item" data-page="trains" id="nav-trains">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="2" y="7" width="20" height="10" rx="3" stroke="currentColor" stroke-width="2" />
+                        <circle cx="7" cy="17" r="1.5" fill="currentColor" />
+                        <circle cx="17" cy="17" r="1.5" fill="currentColor" />
+                        <path d="M2 11h20M12 7v4" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                    <span>Trains</span>
+                    <span class="nav-count">48</span>
+                </a>
+                <a href="#" class="nav-item" data-page="schedules" id="nav-schedules">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" stroke-width="2" />
+                        <path d="M16 2v4M8 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                        <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Schedules</span>
+                </a>
+                <a href="#" class="nav-item" data-page="stations" id="nav-stations">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"
+                            stroke="currentColor" stroke-width="2" />
+                        <circle cx="12" cy="9" r="2.5" fill="currentColor" />
+                    </svg>
+                    <span>Stations</span>
+                </a>
+            </div>
+            <div class="nav-group">
+                <span class="nav-label">Intelligence</span>
+                <a href="#" class="nav-item" data-page="analytics" id="nav-analytics">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M3 20l4-8 4 4 4-6 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    <span>Analytics</span>
+                </a>
+                <a href="#" class="nav-item" data-page="alerts" id="nav-alerts">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <span>Alerts</span>
+                    <span class="nav-badge nav-badge--warning">3</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="user-card">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <span class="user-name">Admin Director</span>
+                    <span class="user-role">Operations Control</span>
+                </div>
+                <div class="user-status-dot"></div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+                <div class="page-title" id="pageTitle">
+                    <h1>Operations Dashboard</h1>
+                    <p>Real-time overview · <span id="currentTime" class="mono">--:--:--</span></p>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="search-bar">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2" />
+                        <path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <input type="text" placeholder="Search trains, stations..." id="globalSearch" />
+                    <kbd>⌘K</kbd>
+                </div>
+                <button class="icon-btn" id="notifBtn" aria-label="Notifications">
+                    <svg viewBox="0 0 24 24" fill="none">
+                        <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                        <path d="M13.73 21a2 2 0 01-3.46 0" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                    <span class="notif-dot"></span>
+                </button>
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <div class="theme-toggle-track">
+                        <span class="theme-icon theme-icon--sun">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <circle cx="12" cy="12" r="5" fill="currentColor" />
+                                <path
+                                    d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+                                    stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                            </svg>
+                        </span>
+                        <span class="theme-icon theme-icon--moon">
+                            <svg viewBox="0 0 24 24" fill="none">
+                                <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" fill="currentColor" />
+                            </svg>
+                        </span>
+                        <div class="theme-toggle-thumb"></div>
+                    </div>
+                </button>
+            </div>
+        </header>
+
+        <!-- Pages -->
+        <main class="content-area">
+
+            <!-- ==================== DASHBOARD PAGE ==================== -->
+            <div class="page active" id="page-dashboard">
+                <!-- Stats Row -->
+                <div class="stats-grid">
+                    <div class="stat-card" data-delay="0">
+                        <div class="stat-header">
+                            <span class="stat-label">Active Trains</span>
+                            <div class="stat-icon stat-icon--blue">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <rect x="2" y="7" width="20" height="10" rx="3" stroke="currentColor"
+                                        stroke-width="2" />
+                                    <circle cx="7" cy="17" r="1.5" fill="currentColor" />
+                                    <circle cx="17" cy="17" r="1.5" fill="currentColor" />
+                                    <path d="M2 11h20" stroke="currentColor" stroke-width="2" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" data-target="48" data-suffix="">0</div>
+                        <div class="stat-footer">
+                            <span class="stat-change stat-change--up">↑ 3 from yesterday</span>
+                        </div>
+                        <div class="stat-bg-glow stat-bg-glow--blue"></div>
+                    </div>
+
+                    <div class="stat-card" data-delay="100">
+                        <div class="stat-header">
+                            <span class="stat-label">On-Time Rate</span>
+                            <div class="stat-icon stat-icon--green">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                    <polyline points="22 4 12 14.01 9 11.01" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" data-target="94" data-suffix="%">0%</div>
+                        <div class="stat-footer">
+                            <span class="stat-change stat-change--up">↑ 2.1% this week</span>
+                        </div>
+                        <div class="stat-bg-glow stat-bg-glow--green"></div>
+                    </div>
+
+                    <div class="stat-card" data-delay="200">
+                        <div class="stat-header">
+                            <span class="stat-label">Passengers Today</span>
+                            <div class="stat-icon stat-icon--purple">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" />
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2" />
+                                    <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" data-target="124580" data-suffix="">0</div>
+                        <div class="stat-footer">
+                            <span class="stat-change stat-change--up">↑ 8,240 vs avg</span>
+                        </div>
+                        <div class="stat-bg-glow stat-bg-glow--purple"></div>
+                    </div>
+
+                    <div class="stat-card" data-delay="300">
+                        <div class="stat-header">
+                            <span class="stat-label">Incidents</span>
+                            <div class="stat-icon stat-icon--orange">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"
+                                        stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+                                    <path d="M12 9v4M12 17h.01" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" data-target="3" data-suffix="">0</div>
+                        <div class="stat-footer">
+                            <span class="stat-change stat-change--down">↓ 5 from last week</span>
+                        </div>
+                        <div class="stat-bg-glow stat-bg-glow--orange"></div>
+                    </div>
+
+                    <div class="stat-card" data-delay="400">
+                        <div class="stat-header">
+                            <span class="stat-label">Revenue Today</span>
+                            <div class="stat-icon stat-icon--teal">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <line x1="12" y1="1" x2="12" y2="23" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" />
+                                    <path d="M17 5H9.5a3.5 3.5 0 00 0 7h5a3.5 3.5 0 010 7H6" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" data-target="2847320" data-suffix="" data-prefix="₹">₹0</div>
+                        <div class="stat-footer">
+                            <span class="stat-change stat-change--up">↑ 12.4% vs last month</span>
+                        </div>
+                        <div class="stat-bg-glow stat-bg-glow--teal"></div>
+                    </div>
+
+                    <div class="stat-card" data-delay="500">
+                        <div class="stat-header">
+                            <span class="stat-label">Avg Delay</span>
+                            <div class="stat-icon stat-icon--red">
+                                <svg viewBox="0 0 24 24" fill="none">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" />
+                                    <polyline points="12 6 12 12 16 14" stroke="currentColor" stroke-width="2"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div class="stat-value" data-target="4" data-suffix=" min">0 min</div>
+                        <div class="stat-footer">
+                            <span class="stat-change stat-change--up">↓ 2 min improvement</span>
+                        </div>
+                        <div class="stat-bg-glow stat-bg-glow--red"></div>
+                    </div>
+                </div>
+
+                <!-- Main Grid -->
+                <div class="dashboard-grid">
+                    <!-- Live Train Map / Status -->
+                    <div class="card card--large">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Live Train Status</h2>
+                                <p class="card-subtitle">Real-time positioning &amp; status</p>
+                            </div>
+                            <div class="card-actions">
+                                <span class="pulse-dot"></span>
+                                <span class="live-text">LIVE</span>
+                                <button class="btn btn--ghost btn--sm">View All</button>
+                            </div>
+                        </div>
+                        <div class="train-status-list" id="trainStatusList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Performance Ring -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Fleet Health</h2>
+                                <p class="card-subtitle">Status overview</p>
+                            </div>
+                        </div>
+                        <div class="ring-chart-wrapper">
+                            <canvas id="fleetRingChart" width="220" height="220"></canvas>
+                            <div class="ring-center">
+                                <span class="ring-center-value">96%</span>
+                                <span class="ring-center-label">Operational</span>
+                            </div>
+                        </div>
+                        <div class="ring-legend" id="ringLegend"></div>
+                    </div>
+
+                    <!-- Hourly Throughput Bar Chart -->
+                    <div class="card card--wide">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Hourly Passenger Throughput</h2>
+                                <p class="card-subtitle">Today vs. 7-day average</p>
+                            </div>
+                            <div class="card-actions">
+                                <button class="btn btn--ghost btn--sm active-tab" id="tab-today">Today</button>
+                                <button class="btn btn--ghost btn--sm" id="tab-week">7-Day Avg</button>
+                            </div>
+                        </div>
+                        <div class="bar-chart-container" id="throughputChart">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Upcoming Departures -->
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Upcoming Departures</h2>
+                                <p class="card-subtitle">Next 6 trains</p>
+                            </div>
+                            <a href="#" class="card-link" data-page="schedules">See schedule →</a>
+                        </div>
+                        <div class="departure-list" id="departureList">
+                            <!-- Filled by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== TIMELINE PAGE ==================== -->
+            <div class="page" id="page-timeline">
+                <div class="page-hero">
+                    <h2>Train Timeline</h2>
+                    <p>Interactive visualization of train movements across stations</p>
+                    <div class="hero-controls">
+                        <select class="select-input" id="timelineDate">
+                            <option>Today — Feb 24, 2026</option>
+                            <option>Yesterday</option>
+                            <option>Custom Range</option>
+                        </select>
+                        <select class="select-input" id="timelineFilter">
+                            <option>All Trains</option>
+                            <option>Express Only</option>
+                            <option>Delayed Only</option>
+                        </select>
+                        <button class="btn btn--primary" id="refreshTimeline">⟳ Refresh</button>
+                    </div>
+                </div>
+                <div class="card timeline-card">
+                    <div class="timeline-header" id="timelineHeader">
+                        <!-- Time labels filled by JS -->
+                    </div>
+                    <div class="timeline-body" id="timelineBody">
+                        <!-- Train rows filled by JS -->
+                    </div>
+                    <div class="timeline-legend">
+                        <span class="legend-item"><span class="legend-dot legend-dot--on-time"></span>On Time</span>
+                        <span class="legend-item"><span class="legend-dot legend-dot--delayed"></span>Delayed</span>
+                        <span class="legend-item"><span class="legend-dot legend-dot--cancelled"></span>Cancelled</span>
+                        <span class="legend-item"><span
+                                class="legend-dot legend-dot--maintenance"></span>Maintenance</span>
+                    </div>
+                </div>
+                <!-- Detail panel -->
+                <div class="detail-panel" id="trainDetailPanel">
+                    <button class="detail-close" id="closeDetail">✕</button>
+                    <div class="detail-content" id="detailContent"></div>
+                </div>
+            </div>
+
+            <!-- ==================== TRAINS PAGE ==================== -->
+            <div class="page" id="page-trains">
+                <div class="page-hero">
+                    <h2>Fleet Management</h2>
+                    <p>Manage and monitor all train units in the network</p>
+                    <div class="hero-controls">
+                        <input type="text" class="search-input" placeholder="Search by train number or route..."
+                            id="trainSearch" />
+                        <select class="select-input" id="trainStatusFilter">
+                            <option>All Status</option>
+                            <option>Running</option>
+                            <option>Delayed</option>
+                            <option>Stopped</option>
+                            <option>Maintenance</option>
+                        </select>
+                        <button class="btn btn--primary">+ Add Train</button>
+                    </div>
+                </div>
+                <div class="data-table-wrapper">
+                    <table class="data-table" id="trainsTable">
+                        <thead>
+                            <tr>
+                                <th>Train No.</th>
+                                <th>Name</th>
+                                <th>Type</th>
+                                <th>From → To</th>
+                                <th>Departure</th>
+                                <th>ETA</th>
+                                <th>Status</th>
+                                <th>Delay</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="trainsTableBody">
+                            <!-- Filled by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- ==================== SCHEDULES PAGE ==================== -->
+            <div class="page" id="page-schedules">
+                <div class="page-hero">
+                    <h2>Schedule Management</h2>
+                    <p>Weekly timetable and route planning</p>
+                    <div class="hero-controls">
+                        <button class="btn btn--ghost btn--sm">← Prev Week</button>
+                        <span class="week-label">Feb 20 – Feb 26, 2026</span>
+                        <button class="btn btn--ghost btn--sm">Next Week →</button>
+                        <button class="btn btn--primary">+ New Route</button>
+                    </div>
+                </div>
+                <div class="schedule-grid-wrapper">
+                    <div class="schedule-days" id="scheduleDays">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== STATIONS PAGE ==================== -->
+            <div class="page" id="page-stations">
+                <div class="page-hero">
+                    <h2>Stations Network</h2>
+                    <p>All stations and platform status</p>
+                    <div class="hero-controls">
+                        <input type="text" class="search-input" placeholder="Search stations..." id="stationSearch" />
+                        <select class="select-input">
+                            <option>All Zones</option>
+                            <option>Northern</option>
+                            <option>Southern</option>
+                            <option>Eastern</option>
+                            <option>Western</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="stations-grid" id="stationsGrid">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- ==================== ANALYTICS PAGE ==================== -->
+            <div class="page" id="page-analytics">
+                <div class="page-hero">
+                    <h2>Analytics &amp; Insights</h2>
+                    <p>Performance trends and operational intelligence</p>
+                    <div class="hero-controls">
+                        <select class="select-input">
+                            <option>Last 30 Days</option>
+                            <option>Last 90 Days</option>
+                            <option>This Year</option>
+                        </select>
+                        <button class="btn btn--ghost btn--sm">Export PDF</button>
+                        <button class="btn btn--ghost btn--sm">Export CSV</button>
+                    </div>
+                </div>
+                <div class="analytics-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Monthly Revenue</h2>
+                                <p class="card-subtitle">₹ in millions</p>
+                            </div>
+                        </div>
+                        <div class="line-chart-container" id="revenueChart"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Delay Distribution</h2>
+                                <p class="card-subtitle">By category</p>
+                            </div>
+                        </div>
+                        <div class="donut-chart-container">
+                            <canvas id="delayDonut" width="220" height="220"></canvas>
+                            <div class="ring-center">
+                                <span class="ring-center-value">1,240</span>
+                                <span class="ring-center-label">Total mins</span>
+                            </div>
+                        </div>
+                        <div class="ring-legend" id="delayLegend"></div>
+                    </div>
+                    <div class="card card--wide">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Route Performance Metrics</h2>
+                                <p class="card-subtitle">Top routes by punctuality and load</p>
+                            </div>
+                        </div>
+                        <div class="analytics-routes" id="analyticsRoutes"></div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header">
+                            <div>
+                                <h2 class="card-title">Punctuality Trend</h2>
+                                <p class="card-subtitle">Rolling 30-day %</p>
+                            </div>
+                        </div>
+                        <div class="sparkline-wrap" id="punctualitySparkline"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== ALERTS PAGE ==================== -->
+            <div class="page" id="page-alerts">
+                <div class="page-hero">
+                    <h2>System Alerts</h2>
+                    <p>Real-time alerts and notifications</p>
+                    <div class="hero-controls">
+                        <button class="btn btn--ghost btn--sm active-tab">All</button>
+                        <button class="btn btn--ghost btn--sm">Critical</button>
+                        <button class="btn btn--ghost btn--sm">Warning</button>
+                        <button class="btn btn--ghost btn--sm">Info</button>
+                        <button class="btn btn--primary">Mark All Read</button>
+                    </div>
+                </div>
+                <div class="alerts-list" id="alertsList">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip"></div>
+
+    <script src="src/data.js"></script>
+    <script src="src/dashboard.js"></script>
+    <script src="src/timeline.js"></script>
+    <script src="src/trains.js"></script>
+    <script src="src/schedules.js"></script>
+    <script src="src/stations.js"></script>
+    <script src="src/analytics.js"></script>
+    <script src="src/alerts.js"></script>
+    <script src="src/app.js"></script>
+</body>
+
+</html>
